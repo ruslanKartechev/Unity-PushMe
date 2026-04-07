@@ -61,18 +61,26 @@ func make_new_batch_object(programState *State) *Batch{
 			res.err = err;
 			channel <- res;
 		}
-
-		didWrite := write_output();
-		if(!didWrite){
-			res.completed = true;
-			res.hasErrors = false;
-			res.err = errors.New("Failed to write results to the files!");
-		}else{
-			res.completed = true;
-			res.hasErrors = false;
-			res.err = nil
+	
+		if(inputArgs.push){
+			didWrite := write_output_batches();
+			if(!didWrite){
+				res.completed = true;
+				res.hasErrors = false;
+				res.err = errors.New("Failed to write results to the files!");
+				channel <- res;
+				return;
+			}
 		}
-
+		
+		if(inputArgs.findlarge){
+			dbgLine := fmt.Sprintf("Total large files count: %d", len(programState.largeFiles))
+			fmt.Println(dbgLine);
+		}
+		
+		res.completed = true;
+		res.hasErrors = false;
+		res.err = nil
 		channel <- res;
 	}
 }
@@ -120,8 +128,12 @@ func process_file(path string, d fs.DirEntry, err error) error{
 	return nil
 }
 
+func write_large_files() bool{
 
-func write_output() bool{
+	return false
+}
+
+func write_output_batches() bool{
 	fmt.Printf("\n")
 	var counter int = 0
 	file, err := os.Create(programState.outputPath);

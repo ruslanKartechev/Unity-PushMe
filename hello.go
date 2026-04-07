@@ -57,10 +57,10 @@ func GetArgsObj() *InputArgs {
 	args := &InputArgs{
 		path:          	"",
 		maxBatchSize: 	200,
-		maxFileSize:    149,
+		maxFileSize:    49,
 		findlarge:     	true,
 		fresh:         	false,
-		push:          	false,
+		push:          	true,
 		branchName:		"main",
 	}
 	return args
@@ -286,7 +286,6 @@ func log_help(){
 
 		var sb strings.Builder
 		sb.WriteString(fmt.Sprintf("\x1b[36m --path:\033[0m          Directory of your projects git repo \033[0m \n"))
-		sb.WriteString(fmt.Sprintf("\x1b[36m --branch:\033[0m		 Push branch name \033[0m \n"))
 		
 		sb.WriteString(fmt.Sprintf("\x1b[36m --maxBatchSize:\033[0m  Maximum size of a push batch (200 Mb by default) \033[0m \n"))
 		sb.WriteString(fmt.Sprintf("\x1b[36m --maxFile:\033[0m       Maximum files size. If size is above this value, it will be added to gitattributes (100 Mb by default) \033[0m \n"))
